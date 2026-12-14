@@ -1,0 +1,43 @@
+# The example app, as an XcodeGen spec (Xcode project files are generated,
+# not kept): `xcodegen generate --spec Example/project.yml`, then
+# open Example/DynamicAnalyticsExample.xcodeproj. The write key is
+# the build setting DYNAMIC_WRITE_KEY (set it in Xcode, or pass
+# DYNAMIC_WRITE_KEY=dwk_... to xcodebuild); it is never committed.
+name: DynamicAnalyticsExample
+options:
+  bundleIdPrefix: am.dynamic
+  deploymentTarget:
+    iOS: "15.0"
+packages:
+  DynamicAnalytics:
+    # This repository's Package.swift. An app uses the URL instead:
+    # https://github.com/Dynamic-arm/analytics-ios, from 0.1.0.
+    path: ..
+targets:
+  DynamicAnalyticsExample:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: DynamicAnalytics
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: am.dynamic.analytics.example
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: NO
+        DYNAMIC_WRITE_KEY: ""
+        DYNAMIC_API_HOST: "https://analytics.dynamic.am"
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Dynamic Analytics
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        CFBundleURLTypes:
+          - CFBundleURLName: am.dynamic.analytics.example
+            CFBundleURLSchemes: [dynamicsample]
+        DynamicWriteKey: $(DYNAMIC_WRITE_KEY)
+        DynamicAPIHost: $(DYNAMIC_API_HOST)

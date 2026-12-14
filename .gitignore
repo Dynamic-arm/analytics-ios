@@ -1,0 +1,5 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+.DS_Store
+Example/Sources/Info.plist
